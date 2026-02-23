@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections;
+using Unity.VisualScripting;
+using System;
 
 public class CombatManager : MonoBehaviour {
     // Singleton pattern
@@ -18,6 +20,7 @@ public class CombatManager : MonoBehaviour {
         StartCoroutine(DoHitStop(duration, timeScale));
     }
 
+
     private IEnumerator DoHitStop(float duration, float timeScale) {
         isWaiting = true;
         
@@ -30,4 +33,6 @@ public class CombatManager : MonoBehaviour {
         Time.timeScale = originalTimeScale;
         isWaiting = false;
     }
+
+
 }

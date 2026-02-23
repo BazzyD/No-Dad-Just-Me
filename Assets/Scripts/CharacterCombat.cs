@@ -39,11 +39,7 @@ public class CharacterCombat : MonoBehaviour
     }
 
     private void ExecuteAttack() {
-        // 1. Logic for Combo
-        comboStep++;
-        if (comboStep > 3) comboStep = 1;
-
-        Debug.Log("Punching! Combo Step: " + comboStep);
+        
 
         // 2. Detection (The "OverlapBox" magic)
         // This finds all colliders inside our 2.5D "Attack Zone"
@@ -52,11 +48,16 @@ public class CharacterCombat : MonoBehaviour
         // 3. Application
         foreach (Collider2D enemy in hitEnemies) {
             // Check if they have our interface
-            IDamageable damageable = enemy.GetComponent<IDamageable>();
             
-            if (damageable != null) {
+            if (enemy.TryGetComponent<IDamageable>(out var damageable)) {
+                // 1. Logic for Combo
+                comboStep++;
+                if (comboStep > 3) comboStep = 1;
+
+                Debug.Log("Punching! Combo Step: " + comboStep);
+
                 float damage = (comboStep == 3) ? 20f : 10f; // Finisher does more damage
-                damageable.TakeDamage(damage);
+                damageable.TakeDamage(transform.position,damage,comboStep);
 
                 // 4. Trigger Juice via the Manager
                 if (CombatManager.Instance != null) {

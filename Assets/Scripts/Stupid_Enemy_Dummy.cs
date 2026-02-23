@@ -15,7 +15,7 @@ public class Stupid_Enemy_Dummy : MonoBehaviour, IDamageable
         Vector3 moveDir;
         stepCounter ++;
 
-        if(stepCounter > 10000)
+        if(stepCounter > 1000)
         {
             stepCounter =1;
             moveDir = new Vector3(1, 0, 0); // Move right
@@ -30,24 +30,33 @@ public class Stupid_Enemy_Dummy : MonoBehaviour, IDamageable
         transform.position = nextPosition;
 
     }
-    
-    
-    
-    public void TakeDamage(float damageAmount)
-    {
-        //health -= damageAmount;
-        Debug.Log($"Enemy Dummy took {damageAmount} damage. Remaining health: {health}");
 
-        // if (health <= 0)
-        // {
-        //     Die();
-        // }
-    }
 
     private void Die()
     {
         Debug.Log("Enemy Dummy has died.");
         // Add death logic here (e.g., play animation, disable object, etc.)
         gameObject.SetActive(false);
+    }
+
+    public void TakeDamage(Vector3 hitDirection, float damageAmount, int comboStep = 0)
+    {
+         //health -= damageAmount;
+        Debug.Log($"Enemy Dummy took {damageAmount} damage. Remaining health: {health}");
+        
+        // if (health <= 0)
+        // {
+        //     Die();
+        //     return;
+        // }
+
+        if(comboStep == 3)
+        {
+            transform.position += new Vector3(0, 5f, 0); // Knock up on finisher
+        }
+        else
+        {
+            transform.position += new Vector3(0.1f, 0, 0); // Knock up on regular hit
+        }
     }
 }
