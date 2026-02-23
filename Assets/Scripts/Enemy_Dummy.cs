@@ -17,6 +17,11 @@ public class Enemy_Dummy : MonoBehaviour, IDamageable
     [SerializeField] private float knockBackDistance = 3f;
     [SerializeField] private float totalFlightTime = 0.4f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip[] lightHitSounds; // Array for multiple sounds!
+    [SerializeField] private AudioClip[] heavyHitSound;
+    [SerializeField] private AudioClip[] landHitSound;
+
     private bool isInvunerable = false;
     private Coroutine activeFlashRoutine;
     private SpriteRenderer spriteRenderer;
@@ -45,11 +50,20 @@ public class Enemy_Dummy : MonoBehaviour, IDamageable
         }
 
         if(comboStep == 3){
+            if (heavyHitSound.Length > 0) {
+                int randomIdx = Random.Range(0, heavyHitSound.Length);
+                AudioManager.Instance.PlaySFX(heavyHitSound[randomIdx]);
+            }
             GetComponent<CinemachineImpulseSource>().GenerateImpulse(1.0f);
             activeFlashRoutine = StartCoroutine(KnockUpCoroutine(impactDir)); // Knock up on finisher
+
         }
         else{
             // Standard small flinch pushback
+            if (lightHitSounds.Length > 0) {
+                int randomIdx = Random.Range(0, lightHitSounds.Length);
+                AudioManager.Instance.PlaySFX(lightHitSounds[randomIdx]);
+            }
             transform.position += impactDir * (knockBackDistance /2); 
             activeFlashRoutine =StartCoroutine(HitFlashRoutine());
         }
@@ -90,6 +104,10 @@ public class Enemy_Dummy : MonoBehaviour, IDamageable
         // Finalize
         transform.position = landPos;
         spriteRenderer.material = defaultMaterial;
+        if (landHitSound.Length > 0) {
+            int randomIdx = Random.Range(0, landHitSound.Length);
+            AudioManager.Instance.PlaySFX(landHitSound[randomIdx]);
+        }
         
         yield return new WaitForSeconds(0.2f); // Recovery time
         isInvunerable = false;

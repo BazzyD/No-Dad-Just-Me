@@ -16,6 +16,8 @@ public class CharacterCombat : MonoBehaviour
     [SerializeField] private float hitStopDuration =  0.15f; // Duration of hit-stop effect
     [SerializeField] private float criticalHitStopDuration = 0.25f; // Longer hit-stop for critical hits
     [SerializeField] private float hitStopTimeScale = 0.1f; // Time scale during hit-stop
+    [Header("Audio")]
+    [SerializeField] private AudioClip[] punchWooshSounds;
     private void Awake() {
         inputActions = new PlayerInputActions();
     }
@@ -40,7 +42,10 @@ public class CharacterCombat : MonoBehaviour
 
     private void ExecuteAttack() {
         
-
+        if (punchWooshSounds.Length > 0) {
+            int randomIdx = Random.Range(0, punchWooshSounds.Length);
+            AudioManager.Instance.PlaySFX(punchWooshSounds[randomIdx]);
+        }
         // 2. Detection (The "OverlapBox" magic)
         // This finds all colliders inside our 2.5D "Attack Zone"
         Collider2D[] hitEnemies = Physics2D.OverlapBoxAll(HitOrigin.position, HitBoxSize, 0f, EnemyLayers);
