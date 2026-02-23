@@ -192,3 +192,6 @@ MonoBehaviour:
   EnemyLayers:
     serializedVersion: 2
     m_Bits: 128
+  hitStopDuration: 0.15
+  criticalHitStopDuration: 0.25
+  hitStopTimeScale: 0.1

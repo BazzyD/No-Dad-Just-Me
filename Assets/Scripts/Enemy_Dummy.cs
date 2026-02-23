@@ -1,6 +1,9 @@
+using Unity.Cinemachine;
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(CinemachineImpulseSource))]
 public class Enemy_Dummy : MonoBehaviour, IDamageable
 {
     [SerializeField] private float health = 100f;
@@ -22,36 +25,30 @@ public class Enemy_Dummy : MonoBehaviour, IDamageable
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-
-    public void TakeDamage(Vector3 hitDirection, float damageAmount, int comboStep = 0)
-    {
+    public void TakeDamage(Vector3 hitDirection, float damageAmount, int comboStep = 0){
         if(isInvunerable) return;
 
         // Calculate if hit is from left or right relative to player position
-        // If player is at (0,0) and enemy is at (2,0), push direction is (1,0)
         float pushDir = (transform.position.x - hitDirection.x > 0) ? 1f : -1f;
         Vector3 impactDir = new Vector3(pushDir, 0, 0);
         
         //health -= damageAmount;
         Debug.Log($"Enemy Dummy took {damageAmount} damage. Remaining health: {health}");
 
-        // if (health <= 0)
-        // {
+        // if (health <= 0){
         //     Die();
         //     return;
         // }
 
-        if (activeFlashRoutine != null) 
-        {
+        if (activeFlashRoutine != null) {
             StopCoroutine(activeFlashRoutine);
         }
 
-        if(comboStep == 3)
-        {
+        if(comboStep == 3){
+            GetComponent<CinemachineImpulseSource>().GenerateImpulse(1.0f);
             activeFlashRoutine = StartCoroutine(KnockUpCoroutine(impactDir)); // Knock up on finisher
         }
-        else
-        {
+        else{
             // Standard small flinch pushback
             transform.position += impactDir * (knockBackDistance /2); 
             activeFlashRoutine =StartCoroutine(HitFlashRoutine());
@@ -64,18 +61,15 @@ public class Enemy_Dummy : MonoBehaviour, IDamageable
         spriteRenderer.material = defaultMaterial;
     }
 
-    private IEnumerator KnockUpCoroutine(Vector3 hitDirection)
-    {
+    private IEnumerator KnockUpCoroutine(Vector3 hitDirection){
         isInvunerable = true; // Make the dummy invulnerable during the knock-up effect
         spriteRenderer.material = flashMaterial;
 
         Vector3 startPos = transform.position;
-        // The Landing: Full distance, back to original Y
         Vector3 landPos = startPos + new Vector3(hitDirection.x * knockBackDistance, 0, 0);
 
-        // --- PHASE 1: JUMPING UP ---
         float elapsedTime = 0f;
-        while (elapsedTime < totalFlightTime) // Total duration (up + down)
+        while (elapsedTime < totalFlightTime)
         {
             elapsedTime += Time.unscaledDeltaTime;; 
             float t = elapsedTime / totalFlightTime;
@@ -85,8 +79,7 @@ public class Enemy_Dummy : MonoBehaviour, IDamageable
 
             // Use a Sine wave to create a smooth arc in one loop
             float xPos = Mathf.Lerp(startPos.x, landPos.x, t);
-            // Parabolic arc math: 4 * height * t * (1 - t)
-            // This is a standard math formula for a clean jump arc
+            // Parabolic arc math: 4 * height * t * (1 - t) formula for a clean jump arc
             float yOffset = 4 * knockUpHeight * t * (1 - t);
             
             transform.position = new Vector3(xPos, startPos.y + yOffset, 0);
