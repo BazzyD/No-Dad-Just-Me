@@ -118,7 +118,7 @@ MonoBehaviour:
     m_Bits: 128
   hitStopDuration: 0.15
   criticalHitStopDuration: 0.25
-  hitStopTimeScale: 0.1
+  hitStopTimeScale: 0
   punchWooshSounds:
   - {fileID: 8300000, guid: 0e9bca6dd55d7e541a865752da6415f5, type: 3}
   - {fileID: 8300000, guid: 28406bf68add30e4e89d6cd063fb84e6, type: 3}

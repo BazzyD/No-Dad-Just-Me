@@ -1,22 +1,36 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterMovement))]
+[RequireComponent(typeof(CharacterCombat))]
 public class PlayerBrain : MonoBehaviour
 {
     private PlayerInputActions playerInputActions;
     private CharacterMovement movement;
+    private CharacterCombat combat;
     private void Awake(){
         playerInputActions = new PlayerInputActions();
-        playerInputActions.Player.Enable();
         movement = GetComponent<CharacterMovement>();
+        combat = GetComponent<CharacterCombat>();
     }
+    private void OnEnable() {
+        playerInputActions.Player.Enable();
+        // Listen for the Attack button here!
+        playerInputActions.Player.Attack.performed += OnAttackPerformed;
+    }
+
+    private void OnDisable() {
+        playerInputActions.Player.Disable();
+        playerInputActions.Player.Attack.performed -= OnAttackPerformed;
+    }
+
     private void Update()
     {
-        // Get the input
         Vector2 inputVector = GetMovementVectorNormalized();
-        
-        // Tell the motor to move!
         movement.SetMovementDirection(inputVector);
+    }
+    private void OnAttackPerformed(InputAction.CallbackContext context){
+        combat.TryAttack();
     }
     public Vector2 GetMovementVectorNormalized()
     {
