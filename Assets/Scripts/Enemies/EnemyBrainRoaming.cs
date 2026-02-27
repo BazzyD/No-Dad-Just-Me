@@ -7,7 +7,7 @@ public class EnemyBrainRoaming : EnemyBrainBase{
     [SerializeField] private float idleWaitTime = 2f; // How long to wait at each spot
     [SerializeField] private float stopDistance = 0.2f; // How close is "close enough"?
 
-    private Vector2 startPosition;
+    protected Vector2 startPosition;
     private Vector2 currentTarget;
 
     protected override void Awake(){
@@ -20,10 +20,19 @@ public class EnemyBrainRoaming : EnemyBrainBase{
         // The Base handles Hurt and Dead. We only handle Idle and Roaming.
         switch (currentState){
             case EnemyState.Idle:
+                
                 UpdateIdleState();
                 break;
             case EnemyState.Roaming:
                 UpdateRoamingState();
+                break;
+        }
+    }
+     protected override void TransitionToStateLogic(EnemyState newState)
+    {
+        switch (currentState){
+            case EnemyState.Idle:
+                stateTimer = idleWaitTime;
                 break;
         }
     }
@@ -37,7 +46,7 @@ public class EnemyBrainRoaming : EnemyBrainBase{
 
         hurtStunDuration = originalDuration;
     }
-    private void UpdateIdleState(){
+    protected void UpdateIdleState(){
         stateTimer -= Time.deltaTime;
         if (stateTimer <= 0)
         {
@@ -45,7 +54,7 @@ public class EnemyBrainRoaming : EnemyBrainBase{
             TransitionToState(EnemyState.Roaming);
         }
     }
-    private void UpdateRoamingState(){
+    protected void UpdateRoamingState(){
         Vector2 currentPos = transform.position;
         // Calculate direction to the target
 
@@ -59,16 +68,15 @@ public class EnemyBrainRoaming : EnemyBrainBase{
         else TransitionToState(EnemyState.Idle);
     }
 
-    private void PickNewTarget(){
+    protected void PickNewTarget(){
         // gives a random point with a distance between 0-1 and a random angle
         // Multiplying it by roamRadius gives a random point within a circle of radius roamRadius
         Vector2 randomPoint = Random.insideUnitCircle * roamRadius;
         currentTarget = startPosition + randomPoint;
     }
 
-    // Helpful for the developer to see the "Leash" area in the Scene view
-    private void OnDrawGizmosSelected(){
-        Gizmos.color = Color.yellow;
+    protected virtual void OnDrawGizmosSelected(){
+        Gizmos.color = Color.white;
         // If the game is running, use startPosition; otherwise, use current pos
         Vector3 center = Application.isPlaying ? (Vector3)startPosition : transform.position;
         Gizmos.DrawWireSphere(center, roamRadius);

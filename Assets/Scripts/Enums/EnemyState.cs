@@ -3,7 +3,8 @@ using UnityEngine;
 public enum EnemyState
 {
     Idle, 
-    Roaming, 
+    Roaming,
+    Chase, 
     Hurt,
     Dead
 }

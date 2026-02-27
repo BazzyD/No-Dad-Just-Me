@@ -43,6 +43,7 @@ public abstract class EnemyBrainBase : MonoBehaviour{
         }
     }
     protected abstract void UpdateLogic();// This is the "Empty" method children will fill with their unique AI
+    protected abstract void TransitionToStateLogic(EnemyState newState);// This is the "Empty" method children will fill with their unique AI
     protected virtual void TransitionToState(EnemyState newState)
     {
         if (currentState == EnemyState.Dead) return;
@@ -59,6 +60,9 @@ public abstract class EnemyBrainBase : MonoBehaviour{
                 break;
             case EnemyState.Dead:
                 movement.SetMovementDirection(Vector2.zero);
+                break;
+            default:
+                TransitionToStateLogic(currentState); // Children will define what happens in Idle/Roaming/Chase
                 break;
         }
     }

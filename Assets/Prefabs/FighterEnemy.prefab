@@ -10,15 +10,17 @@ GameObject:
   m_Component:
   - component: {fileID: 794220477594678869}
   - component: {fileID: 6209749171080529416}
-  - component: {fileID: 5238037813901215102}
+  - component: {fileID: -761306874018072809}
   - component: {fileID: 908148256667376602}
+  - component: {fileID: 68200817022599674}
   - component: {fileID: 7170280497754723236}
   - component: {fileID: 2878146430229657474}
   - component: {fileID: 984184668435742047}
   - component: {fileID: 9040716282699346436}
   - component: {fileID: 8698289243762169911}
+  - component: {fileID: 8112873375497124852}
   m_Layer: 7
-  m_Name: Enemy
+  m_Name: FighterEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36,7 +38,8 @@ Transform:
   m_LocalPosition: {x: 18, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7183047837716224941}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6209749171080529416
@@ -65,7 +68,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0411c53423906dc49aad190f876a30c3, type: 2}
+  - {fileID: 2100000, guid: 4de8d98c10a21d04d8876da3496f7376, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -98,7 +101,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &5238037813901215102
+--- !u!114 &-761306874018072809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -107,14 +110,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 2440651111674117185}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 521f0a29b00fe3a44b59e47c20353e74, type: 3}
+  m_Script: {fileID: 11500000, guid: 205814b1b84501040863aaf18afd58d7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBrainRoaming
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBrainFighter
   currentState: 0
   hurtStunDuration: 0.5
   roamRadius: 17
   idleWaitTime: 2
   stopDistance: 0.2
+  detectionRange: 7
+  loseTargetRange: 10.5
+  chaseStopDistance: 1.2
+  maxLeashDistance: 17
 --- !u!114 &908148256667376602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +137,33 @@ MonoBehaviour:
   moveSpeed: 5
   maxScreenY: 16.5
   minScreenY: -16.5
+--- !u!114 &68200817022599674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2440651111674117185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e461da111bbb8f418012a39e4ef1e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCombat
+  HitOrigin: {fileID: 7183047837716224941}
+  HitBoxSize: {x: 3, y: 3}
+  AttackRate: 0.5
+  EnemyLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  hitStopDuration: 0.15
+  criticalHitStopDuration: 0.25
+  hitStopTimeScale: 0.1
+  punchWooshSounds:
+  - {fileID: 8300000, guid: 0e9bca6dd55d7e541a865752da6415f5, type: 3}
+  - {fileID: 8300000, guid: 28406bf68add30e4e89d6cd063fb84e6, type: 3}
+  - {fileID: 8300000, guid: c266e86e5ec11e344bf66dede26cbc46, type: 3}
+  - {fileID: 8300000, guid: 90fb91c5d9f18df4183363d36d921429, type: 3}
+  - {fileID: 8300000, guid: 26c2e3e2a2011b247b1b3d54f4158e79, type: 3}
 --- !u!114 &7170280497754723236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 823ffd484b66f074f99ce36573fd1f74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitReactor
-  defaultMaterial: {fileID: 2100000, guid: 0411c53423906dc49aad190f876a30c3, type: 2}
+  defaultMaterial: {fileID: 2100000, guid: 4de8d98c10a21d04d8876da3496f7376, type: 2}
   flashMaterial: {fileID: 2100000, guid: fd7951310c6b51e439f66d13ca052b70, type: 2}
   lightHitSounds:
   - {fileID: 8300000, guid: 0147661c12ea814488259f82d4a4aed8, type: 3}
@@ -293,3 +327,56 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &8112873375497124852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2440651111674117185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e461da111bbb8f418012a39e4ef1e18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCombat
+  HitOrigin: {fileID: 0}
+  HitBoxSize: {x: 2, y: 1}
+  AttackRate: 0.5
+  EnemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  hitStopDuration: 0.15
+  criticalHitStopDuration: 0.25
+  hitStopTimeScale: 0.1
+  punchWooshSounds: []
+--- !u!1 &4890390805416365442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7183047837716224941}
+  m_Layer: 7
+  m_Name: HitOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7183047837716224941
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4890390805416365442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 794220477594678869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
