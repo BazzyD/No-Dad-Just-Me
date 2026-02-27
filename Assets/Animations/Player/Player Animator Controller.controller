@@ -36,11 +36,11 @@ AnimatorStateMachine:
   m_Name: Base Layer
   m_ChildStates:
   - serializedVersion: 1
-    m_State: {fileID: 4530143043675743619}
-    m_Position: {x: 157.10262, y: 292.26324, z: 0}
-  - serializedVersion: 1
     m_State: {fileID: -952150434982280311}
     m_Position: {x: 320.96954, y: 200.155, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: 5060424754712243936}
+    m_Position: {x: 269.5603, y: 264.41656, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -73,7 +73,7 @@ AnimatorController:
     m_IKPass: 0
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
---- !u!1102 &4530143043675743619
+--- !u!1102 &5060424754712243936
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
