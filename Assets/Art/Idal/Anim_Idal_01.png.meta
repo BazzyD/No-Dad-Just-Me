@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 15a6ff04cfd508249a368e1db73b2714
+guid: 16e6c84f91b24504a8700623f387c741
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 141893073332109768
-    second: 06_0
-  - first:
-      213: 7526069927036187072
-    second: 06_1
+      213: -8129734442364758324
+    second: Anim_Idal_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 06_0
+      name: Anim_Idal_01_0
       rect:
         serializedVersion: 2
-        x: 106
-        y: 202
-        width: 688
-        height: 330
+        x: 249
+        y: 103
+        width: 572
+        height: 811
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -118,30 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8c18c089ffa18f100800000000000000
-      internalID: 141893073332109768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 06_1
-      rect:
-        serializedVersion: 2
-        x: 132
-        y: 289
-        width: 763
-        height: 499
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0c1fdbb49b8f17860800000000000000
-      internalID: 7526069927036187072
+      spriteID: cc6179c09916d2f80800000000000000
+      internalID: -8129734442364758324
       vertices: []
       indices: 
       edges: []
@@ -160,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      06_0: 141893073332109768
-      06_1: 7526069927036187072
+      Anim_Idal_01_0: -8129734442364758324
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

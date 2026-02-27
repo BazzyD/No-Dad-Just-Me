@@ -80,7 +80,7 @@ public class EnemyBrainFighter : EnemyBrainRoaming
         else if (distanceToPlayer <= chaseStopDistance)
         {
             movement.SetMovementDirection(Vector2.zero);
-            combat.TryAttack();
+            if(combat.CanAttack()) combat.ExecuteAttack();
         }
         else
         {

@@ -1,17 +1,22 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(CharacterMovement))]
 [RequireComponent(typeof(CharacterCombat))]
+[RequireComponent(typeof(PlayerAnimator))]
 public class PlayerBrain : MonoBehaviour
 {
+    public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
     private PlayerInputActions playerInputActions;
     private CharacterMovement movement;
     private CharacterCombat combat;
+    private PlayerAnimator playerAnim;
     private void Awake(){
         playerInputActions = new PlayerInputActions();
         movement = GetComponent<CharacterMovement>();
         combat = GetComponent<CharacterCombat>();
+        playerAnim = GetComponent<PlayerAnimator>();
     }
     private void OnEnable() {
         playerInputActions.Player.Enable();
@@ -26,13 +31,38 @@ public class PlayerBrain : MonoBehaviour
 
     private void Update()
     {
+        if (CurrentState == PlayerState.Attacking || CurrentState == PlayerState.Hurt)
+        {
+            movement.SetMovementDirection(Vector2.zero);
+            return; 
+        }
         Vector2 inputVector = GetMovementVectorNormalized();
         movement.SetMovementDirection(inputVector);
+        if (inputVector.magnitude > 0)
+            TransitionToState(PlayerState.Walking);
+        else
+            TransitionToState(PlayerState.Idle);
     }
     private void OnAttackPerformed(InputAction.CallbackContext context){
-        combat.TryAttack();
+        if (combat.CanAttack() && CurrentState != PlayerState.Hurt && CurrentState != PlayerState.Death && CurrentState != PlayerState.Attacking) {
+            TransitionToState(PlayerState.Attacking);
+        }
     }
-    public Vector2 GetMovementVectorNormalized()
+    public void OnAttackAnimationHit()
+    {
+        combat.ExecuteAttack();
+        BackToIdle();
+    }
+    public void TransitionToState(PlayerState newState)
+    {
+        if (CurrentState == newState) return;
+
+        CurrentState = newState;
+        playerAnim.SwitchAnimation(CurrentState);
+    }
+    public void BackToIdle() => TransitionToState(PlayerState.Idle);
+
+    private Vector2 GetMovementVectorNormalized()
     {
         Vector2 inputVector = playerInputActions.Player.Move.ReadValue<Vector2>();
 

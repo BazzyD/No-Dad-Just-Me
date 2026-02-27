@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4139966089825101240}
   - component: {fileID: 6406361441886097234}
+  - component: {fileID: 4099277123252769948}
   - component: {fileID: 2706017491398900655}
   - component: {fileID: 508843925584692635}
   - component: {fileID: 2666301747755566788}
@@ -50,6 +51,8 @@ GameObject:
   - component: {fileID: 3774973303277051873}
   - component: {fileID: 3983350325270054502}
   - component: {fileID: 6626606650293267880}
+  - component: {fileID: 2254364218210848556}
+  - component: {fileID: 7127285515369997985}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -85,6 +88,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31e9b24de2c39994f8da80a406b48032, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBrain
+--- !u!114 &4099277123252769948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226252959947404251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6fc5db3c6e899d4fae41c324384be7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
 --- !u!114 &2706017491398900655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -342,3 +357,27 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: -1}
   m_Size: {x: 1.7199993, y: 6.1099997}
   m_Direction: 0
+--- !u!114 &2254364218210848556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226252959947404251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa2ad8abb3dc9544968f85f557b6c2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimator
+--- !u!114 &7127285515369997985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226252959947404251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6fc5db3c6e899d4fae41c324384be7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator

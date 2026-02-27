@@ -9,7 +9,7 @@ public class CharacterCombat : MonoBehaviour
     [SerializeField] private float AttackRate = 0.5f;   // How fast you can punch
     [SerializeField] private LayerMask EnemyLayers;     // Set this to "Enemy" in the inspector
 
-    private float nextAttackTime = 0f;
+    private float lastAttackTime = 0f;
     private int comboStep = 0;        // Track 1-2-3 combo
 
     [Header("Juice Settings")]
@@ -21,15 +21,12 @@ public class CharacterCombat : MonoBehaviour
     [SerializeField] private AudioClip[] punchWooshSounds;
 
 
-    public void TryAttack() {
-        if (Time.time >= nextAttackTime) {
-            ExecuteAttack();
-            nextAttackTime = Time.time + AttackRate;
-        }
+    public bool CanAttack(){
+        return Time.time >= lastAttackTime + AttackRate;
     }
 
-    private void ExecuteAttack() {
-        
+    public void ExecuteAttack() {
+        lastAttackTime = Time.time;
         if (punchWooshSounds.Length > 0) {
             int randomIdx = Random.Range(0, punchWooshSounds.Length);
             AudioManager.Instance.PlaySFX(punchWooshSounds[randomIdx]);
