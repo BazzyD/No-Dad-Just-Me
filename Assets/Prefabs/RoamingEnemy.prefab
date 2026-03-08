@@ -113,7 +113,7 @@ MonoBehaviour:
   currentState: 0
   hurtStunDuration: 0.5
   roamRadius: 17
-  idleWaitTime: 2
+  idleWaitTime: 0.5
   stopDistance: 0.2
 --- !u!114 &908148256667376602
 MonoBehaviour:
@@ -130,6 +130,9 @@ MonoBehaviour:
   moveSpeed: 5
   maxScreenY: 16.5
   minScreenY: -16.5
+  minScreenX: -16.5
+  maxScreenX: -16.5
+  wallOffset: 2
 --- !u!114 &7170280497754723236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,7 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ddf885e549828445b4d83d677791a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 1000000
+  maxHealth: 100
 --- !u!61 &9040716282699346436
 BoxCollider2D:
   m_ObjectHideFlags: 0

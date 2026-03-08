@@ -18,17 +18,26 @@ public class PlayerBrain : MonoBehaviour
         combat = GetComponent<CharacterCombat>();
         playerAnim = GetComponent<PlayerAnimator>();
     }
+    private void Start()
+    {
+        movement.SetCanMove();
+    }
     private void OnEnable() {
         playerInputActions.Player.Enable();
         // Listen for the Attack button here!
         playerInputActions.Player.Attack.performed += OnAttackPerformed;
+        LevelEvents.OnArenaCleared += SetMaxScreenX; // Reset the screen bounds when the arena is cleared
     }
 
     private void OnDisable() {
         playerInputActions.Player.Disable();
         playerInputActions.Player.Attack.performed -= OnAttackPerformed;
+        LevelEvents.OnArenaCleared -= SetMaxScreenX;
     }
-
+    private void SetMaxScreenX()
+    {
+        movement.SetMaxScreenX(5000f);
+    }
     private void Update()
     {
         if (CurrentState == PlayerState.Attacking || CurrentState == PlayerState.Hurt)

@@ -32,6 +32,7 @@ public class EnemyBrainRoaming : EnemyBrainBase{
     {
         switch (currentState){
             case EnemyState.Idle:
+                movement.SetMovementDirection(Vector2.zero);
                 stateTimer = idleWaitTime;
                 break;
         }

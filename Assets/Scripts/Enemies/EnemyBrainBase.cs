@@ -32,6 +32,7 @@ public abstract class EnemyBrainBase : MonoBehaviour{
         switch (currentState)
         {
             case EnemyState.Hurt:
+                movement.SetCanMove();
                 UpdateHurtState();
                 break;
             case EnemyState.Dead:

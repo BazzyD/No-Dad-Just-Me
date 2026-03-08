@@ -7,8 +7,12 @@ public class CharacterMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     private SpriteRenderer characterSprite;
-    [SerializeField] private float maxScreenY = 16.5f;
-    [SerializeField] private float minScreenY = -16.5f;
+    [SerializeField] private float maxScreenY = 15.5f;
+    [SerializeField] private float minScreenY = -15.5f;
+    [SerializeField] private float minScreenX = -16.5f;
+    [SerializeField] private float maxScreenX = -16.5f;
+    [SerializeField] private float wallOffset = 2f;
+    private bool canMove = false;
 
     private Vector3 moveDir;
     private bool isMoving;
@@ -16,17 +20,44 @@ public class CharacterMovement : MonoBehaviour
     {
         characterSprite = GetComponent<SpriteRenderer>();
     }
-    
+    private void OnEnable()
+    {
+        LevelEvents.OnArenaStarted += UpdateScreenBounds;
+    }
+    private void OnDisable()
+    {
+        LevelEvents.OnArenaStarted -= UpdateScreenBounds;
+    }
+
     public void SetMovementDirection(Vector2 direction)
     {
         moveDir = (Vector3)direction;
         isMoving = moveDir != Vector3.zero;
+        
     }
+
+    private void UpdateScreenBounds(PolygonCollider2D d)
+    {
+        canMove = true;
+        minScreenX = d.bounds.min.x + wallOffset;
+        maxScreenX = d.bounds.max.x - wallOffset;
+    }
+    public void SetCanMove()
+    {
+        canMove= true;
+    }
+    public void SetMaxScreenX(float newMaxScreenX)
+    {
+        maxScreenX = newMaxScreenX;
+    }
+
 
     private void Update()
     {
+        if (!canMove) return;
         Vector3 nextPosition = transform.position + moveSpeed * Time.deltaTime * moveDir;
         nextPosition.y = Mathf.Clamp(nextPosition.y, minScreenY, maxScreenY);
+        nextPosition.x = Mathf.Clamp(nextPosition.x, minScreenX, maxScreenX);
         transform.position = nextPosition;
 
         // Face Right
