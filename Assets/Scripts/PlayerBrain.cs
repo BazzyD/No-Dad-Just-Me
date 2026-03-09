@@ -12,11 +12,13 @@ public class PlayerBrain : MonoBehaviour
     private CharacterMovement movement;
     private CharacterCombat combat;
     private PlayerAnimator playerAnim;
+    private Health health;
     private void Awake(){
         playerInputActions = new PlayerInputActions();
         movement = GetComponent<CharacterMovement>();
         combat = GetComponent<CharacterCombat>();
         playerAnim = GetComponent<PlayerAnimator>();
+        health = GetComponent<Health>();
     }
     private void Start()
     {
@@ -27,11 +29,12 @@ public class PlayerBrain : MonoBehaviour
         // Listen for the Attack button here!
         playerInputActions.Player.Attack.performed += OnAttackPerformed;
         LevelEvents.OnArenaCleared += SetMaxScreenX; // Reset the screen bounds when the arena is cleared
+        health.OnDeath += () => TransitionToState(PlayerState.Death);
     }
 
     private void OnDisable() {
-        playerInputActions.Player.Disable();
         playerInputActions.Player.Attack.performed -= OnAttackPerformed;
+        playerInputActions.Player.Disable();
         LevelEvents.OnArenaCleared -= SetMaxScreenX;
     }
     private void SetMaxScreenX()
@@ -40,6 +43,8 @@ public class PlayerBrain : MonoBehaviour
     }
     private void Update()
     {
+        if(Time.timeScale ==0f) return;
+
         if (CurrentState == PlayerState.Attacking || CurrentState == PlayerState.Hurt)
         {
             movement.SetMovementDirection(Vector2.zero);
@@ -68,6 +73,10 @@ public class PlayerBrain : MonoBehaviour
 
         CurrentState = newState;
         playerAnim.SwitchAnimation(CurrentState);
+        if(CurrentState == PlayerState.Death)
+        {
+            GameManager.Instance.EndGame();
+        }
     }
     public void BackToIdle() => TransitionToState(PlayerState.Idle);
 
