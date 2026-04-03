@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterMovement))]
 [RequireComponent(typeof(CharacterCombat))]
 [RequireComponent(typeof(PlayerAnimator))]
+[RequireComponent(typeof(Health))]
 public class PlayerBrain : MonoBehaviour
 {
     public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
