@@ -4,12 +4,14 @@ using UnityEngine;
 [RequireComponent(typeof(Health))]
 public abstract class EnemyBrainBase : MonoBehaviour{
     [SerializeField] protected EnemyState currentState = EnemyState.Idle;
+    [SerializeField] protected Sprite portrait;
     public EnemyState CurrentState => currentState;
     [Header("Base Settings")]
     [SerializeField] protected float hurtStunDuration = 0.5f; // How long to stay stunned when hurt
     protected CharacterMovement movement;
     protected Health health;
     protected float stateTimer;
+
 
     protected virtual void Awake()
     {
@@ -72,6 +74,9 @@ public abstract class EnemyBrainBase : MonoBehaviour{
         stateTimer -= Time.deltaTime;
         if (stateTimer <= 0) TransitionToState(EnemyState.Idle);
     }
-    protected virtual void HandleHit(Vector3 dir, float dmg, int combo) => TransitionToState(EnemyState.Hurt);
+    protected virtual void HandleHit(Vector3 dir, float dmg, int combo) {   
+        TransitionToState(EnemyState.Hurt);
+        EnemyEvents.RaiseEnemyHit(health, portrait);
+    }
     protected virtual void HandleDeath() => TransitionToState(EnemyState.Dead);
 }

@@ -113,6 +113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBrainFighter
   currentState: 0
+  portrait: {fileID: -2201538471632435951, guid: 0ab79f3711ab1af44bf63b1df488ce6f, type: 3}
   hurtStunDuration: 0.5
   roamRadius: 17
   idleWaitTime: 0.5
