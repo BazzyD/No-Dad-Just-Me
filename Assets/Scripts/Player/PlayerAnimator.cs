@@ -7,14 +7,20 @@ public class PlayerAnimator : MonoBehaviour
         animatorTool = GetComponent<CharacterAnimator>();
     }
 
-    public void SwitchAnimation(PlayerState currentState){
+    public void SwitchAnimation(PlayerState currentState, bool isHolding=false){
         switch (currentState)
         {
             case PlayerState.Idle:
-                animatorTool.Play("Idle");
+                animatorTool.Play(isHolding ? "Idle_Holding" : "Idle");
                 break;
             case PlayerState.Walking:
-                animatorTool.Play("Walk");
+                animatorTool.Play(isHolding ? "Walk_Holding" : "Walk");
+                break;
+            case PlayerState.PickingUp:
+                animatorTool.Play("Pickup", false);
+                break;
+            case PlayerState.Throwing:
+                animatorTool.Play("Throw", false);
                 break;
             case PlayerState.Attacking:
                 animatorTool.Play("Player_Punch_01");

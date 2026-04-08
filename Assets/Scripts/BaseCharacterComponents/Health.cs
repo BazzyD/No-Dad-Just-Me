@@ -29,6 +29,10 @@ public class Health : MonoBehaviour,  IDamageable {
             Die();
         }
     }
+    public void Heal(float healAmount){
+        currentHealth += healAmount;
+        OnHealthChanged?.Invoke(currentHealth);
+    }
 
     private void Die()
     {

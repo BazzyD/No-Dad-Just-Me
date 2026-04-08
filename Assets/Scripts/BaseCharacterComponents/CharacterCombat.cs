@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class CharacterCombat : MonoBehaviour
 {
-    // Properties: PascalCase
     [SerializeField] private Transform HitOrigin;       // A child object positioned at the player's "fists"
     [SerializeField] private Vector2 HitBoxSize = new Vector2(2f, 1f); // Width and Depth of the attack
     [SerializeField] private float AttackRate = 0.5f;   // How fast you can punch

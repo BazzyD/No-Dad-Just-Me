@@ -6,13 +6,15 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterCombat))]
 [RequireComponent(typeof(PlayerAnimator))]
 [RequireComponent(typeof(Health))]
+[RequireComponent(typeof(ItemInteractor))]
 public class PlayerBrain : MonoBehaviour
 {
     public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
     private PlayerInputActions playerInputActions;
+    private PlayerAnimator playerAnim;
     private CharacterMovement movement;
     private CharacterCombat combat;
-    private PlayerAnimator playerAnim;
+    private ItemInteractor itemInteractor;
     private Health health;
     private void Awake(){
         playerInputActions = new PlayerInputActions();
@@ -20,6 +22,7 @@ public class PlayerBrain : MonoBehaviour
         combat = GetComponent<CharacterCombat>();
         playerAnim = GetComponent<PlayerAnimator>();
         health = GetComponent<Health>();
+        itemInteractor = GetComponent<ItemInteractor>();
     }
     private void Start()
     {
@@ -59,7 +62,26 @@ public class PlayerBrain : MonoBehaviour
             TransitionToState(PlayerState.Idle);
     }
     private void OnAttackPerformed(InputAction.CallbackContext context){
-        if (combat.CanAttack() && CurrentState != PlayerState.Hurt && CurrentState != PlayerState.Death && CurrentState != PlayerState.Attacking) {
+        if (CurrentState == PlayerState.Hurt ||
+            CurrentState == PlayerState.Death || 
+            CurrentState == PlayerState.Attacking ||
+            CurrentState == PlayerState.PickingUp || 
+            CurrentState == PlayerState.Throwing) 
+            {
+                return; 
+            }
+        if (itemInteractor.IsHoldingItem) 
+        {
+            TransitionToState(PlayerState.Throwing);
+            return;
+        }
+        
+        if (itemInteractor.CanInteract(out bool isThrowing))
+        {
+            if (isThrowing) TransitionToState(PlayerState.Throwing);
+            else TransitionToState(PlayerState.PickingUp);
+        }
+        if (combat.CanAttack()) {
             TransitionToState(PlayerState.Attacking);
         }
     }
@@ -73,7 +95,8 @@ public class PlayerBrain : MonoBehaviour
         if (CurrentState == newState) return;
 
         CurrentState = newState;
-        playerAnim.SwitchAnimation(CurrentState);
+        bool isHoldingItem = itemInteractor.IsHoldingItem;
+        playerAnim.SwitchAnimation(CurrentState, isHoldingItem);
         if(CurrentState == PlayerState.Death)
         {
             GameManager.Instance.EndGame();

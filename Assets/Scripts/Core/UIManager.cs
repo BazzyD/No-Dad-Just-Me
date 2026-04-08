@@ -1,6 +1,5 @@
 using UnityEngine;
 using System;
-using System.Diagnostics;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -74,6 +73,7 @@ public class UIManager : MonoBehaviour
     }
 
     public void OnStartButtonClicked() {
+        Debug.Log("Start Game");
         GameManager.Instance.StartGame();
     }
 
