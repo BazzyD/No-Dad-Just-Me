@@ -83,7 +83,6 @@ GameObject:
   - component: {fileID: 3774973303277051873}
   - component: {fileID: 3983350325270054502}
   - component: {fileID: 2254364218210848556}
-  - component: {fileID: 7127285515369997985}
   - component: {fileID: 6626606650293267880}
   - component: {fileID: 4493785520455655143}
   m_Layer: 6
@@ -407,18 +406,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaa2ad8abb3dc9544968f85f557b6c2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimator
---- !u!114 &7127285515369997985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8226252959947404251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6fc5db3c6e899d4fae41c324384be7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
 --- !u!70 &6626606650293267880
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

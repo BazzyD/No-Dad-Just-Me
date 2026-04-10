@@ -20,7 +20,7 @@ public class PlayerAnimator : MonoBehaviour
                 animatorTool.Play("Pickup", false);
                 break;
             case PlayerState.Throwing:
-                animatorTool.Play("Throw", false);
+                animatorTool.Play("Throwing", false);
                 break;
             case PlayerState.Attacking:
                 animatorTool.Play("Player_Punch_01");

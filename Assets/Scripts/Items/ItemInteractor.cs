@@ -38,11 +38,12 @@ public class ItemInteractor : MonoBehaviour
     }
 
     // Called by Animation Event
-    public void OnThrowAnimationRelease(Vector2 direction)
+    public void OnThrowAnimationRelease()
     {
+        Vector2 throwDir = transform.localScale.x > 0 ? Vector2.right : Vector2.left;
         if (currentHeldItem is IThrowable throwable)
         {
-            throwable.Throw(direction, throwForce);
+            throwable.Throw(throwDir, throwForce);
             currentHeldItem = null;
         }
     }

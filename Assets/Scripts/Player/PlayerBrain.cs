@@ -81,7 +81,7 @@ public class PlayerBrain : MonoBehaviour
             if (isThrowing) TransitionToState(PlayerState.Throwing);
             else TransitionToState(PlayerState.PickingUp);
         }
-        if (combat.CanAttack()) {
+        else if (combat.CanAttack()) {
             TransitionToState(PlayerState.Attacking);
         }
     }
