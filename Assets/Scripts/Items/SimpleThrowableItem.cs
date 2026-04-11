@@ -1,49 +1,63 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class SimpleThrowableItem : MonoBehaviour, IThrowable, IPickupable
 {
-    bool isThrowing = false;
-    float currentThrowForce = 0f;
-    float maxThrowForce = 0f;
-    Vector3 throwDir = Vector3.zero;
+    protected bool isThrowing = false;
+    private float damage = 5f;
+    [SerializeField] protected LayerMask impactLayers; 
+    protected Rigidbody2D rb;
 
-    // Update is called once per frame
-    void Update()
+
+    protected virtual void Awake()
     {
-        if (isThrowing)
-        {
-            transform.position += currentThrowForce * Time.deltaTime * throwDir;
-            currentThrowForce -= Time.deltaTime; // Simulate drag
-            if (currentThrowForce <= 0f)
-            {
-                Reset();
-            }
-        }
-
+        rb = GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Static; 
     }
-    public void Pickup(Transform holdPoint)
+
+    public virtual void Pickup(Transform holdPoint)
     {
+        isThrowing = false;
+        rb.bodyType = RigidbodyType2D.Static;
+        rb.linearVelocity = Vector2.zero;
+        
         transform.SetParent(holdPoint);
-        transform.position = holdPoint.position;
-        Reset();
+        transform.localPosition = Vector3.zero;
     }
-    public void Drop()
+    public virtual void Drop()
     {
         transform.SetParent(null);
     }
-    public void Throw(Vector2 direction, float force)
+    public virtual void Throw(Vector2 direction, float force)
     {
+        rb.bodyType = RigidbodyType2D.Dynamic;
         Drop();
+
+        rb.simulated = true;                   
+        rb.WakeUp();
+        rb.linearVelocity = Vector2.zero;
         isThrowing = true;
-        maxThrowForce = force;
-        currentThrowForce = maxThrowForce;
-        throwDir = direction;
+
+        Vector2 throwVector = (direction.normalized + Vector2.up * 0.5f).normalized;
+        rb.AddForce(throwVector * force, ForceMode2D.Impulse);
     }
-    private void Reset()
+    protected virtual void OnCollisionEnter2D(Collision2D collision)
     {
-        isThrowing = false;
-        currentThrowForce = 0f;
-        maxThrowForce = 0f;
-        throwDir = Vector3.zero;
+        if (!isThrowing) return;
+
+        if (((1 << collision.gameObject.layer) & impactLayers) != 0)
+        {
+            Debug.Log($"{collision.gameObject.name}");
+            isThrowing = false;
+            OnImpact(collision.collider);
+        }
+    }
+
+    protected virtual void OnImpact(Collider2D hit)
+    {
+        if (hit.TryGetComponent<IDamageable>(out var damageable)) {
+            damageable.TakeDamage(transform.position,damage);
+        }
+        
     }
 }
