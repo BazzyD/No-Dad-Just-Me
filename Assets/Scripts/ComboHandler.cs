@@ -63,7 +63,7 @@ public class ComboHandler : MonoBehaviour
         }
     }
 
-    public void ProcessInput(AttackType type) 
+    public void ProcessInput(AttackType type, bool wasRunning) 
     {
         lastInputTime = Time.time;
 

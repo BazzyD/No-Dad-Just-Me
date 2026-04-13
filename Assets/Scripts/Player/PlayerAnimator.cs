@@ -16,6 +16,9 @@ public class PlayerAnimator : MonoBehaviour
             case PlayerState.Walking:
                 animatorTool.Play(isHolding ? "Walk_Holding" : "Walk");
                 break;
+            case PlayerState.Running:
+                animatorTool.Play(isHolding ? "Run_Holding" : "Run");
+                break;
             case PlayerState.PickingUp:
                 animatorTool.Play("Pickup", false);
                 break;
