@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerAnimator))]
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(ItemInteractor))]
+[RequireComponent(typeof(ComboHandler))]
 public class PlayerBrain : MonoBehaviour
 {
     public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
@@ -16,6 +17,7 @@ public class PlayerBrain : MonoBehaviour
     private CharacterCombat combat;
     private ItemInteractor itemInteractor;
     private Health health;
+    private ComboHandler comboHandler;
     private void Awake(){
         playerInputActions = new PlayerInputActions();
         movement = GetComponent<CharacterMovement>();
@@ -23,6 +25,7 @@ public class PlayerBrain : MonoBehaviour
         playerAnim = GetComponent<PlayerAnimator>();
         health = GetComponent<Health>();
         itemInteractor = GetComponent<ItemInteractor>();
+        comboHandler = GetComponent<ComboHandler>();
     }
     private void Start()
     {
@@ -31,13 +34,15 @@ public class PlayerBrain : MonoBehaviour
     private void OnEnable() {
         playerInputActions.Player.Enable();
         // Listen for the Attack button here!
-        playerInputActions.Player.Attack.performed += OnAttackPerformed;
+        playerInputActions.Player.LightAttack.performed += OnLightAttackPerformed;
+        playerInputActions.Player.HeavyAttack.performed += OnHeavyAttackPerformed;
         LevelEvents.OnArenaCleared += SetMaxScreenX; // Reset the screen bounds when the arena is cleared
         health.OnDeath += () => TransitionToState(PlayerState.Death);
     }
 
     private void OnDisable() {
-        playerInputActions.Player.Attack.performed -= OnAttackPerformed;
+        playerInputActions.Player.LightAttack.performed -= OnLightAttackPerformed;
+        playerInputActions.Player.HeavyAttack.performed -= OnHeavyAttackPerformed;
         playerInputActions.Player.Disable();
         LevelEvents.OnArenaCleared -= SetMaxScreenX;
     }
@@ -49,7 +54,7 @@ public class PlayerBrain : MonoBehaviour
     {
         if(Time.timeScale ==0f) return;
 
-        if (CurrentState == PlayerState.Attacking || CurrentState == PlayerState.Hurt)
+        if (CurrentState == PlayerState.Attacking || CurrentState == PlayerState.Hurt || comboHandler.IsCurrentlyAttacking)
         {
             movement.SetMovementDirection(Vector2.zero);
             return; 
@@ -61,35 +66,39 @@ public class PlayerBrain : MonoBehaviour
         else
             TransitionToState(PlayerState.Idle);
     }
-    private void OnAttackPerformed(InputAction.CallbackContext context){
+    private void OnLightAttackPerformed(InputAction.CallbackContext context){
+        OnAttackPerformed(AttackType.Light);
+    }
+    private void OnHeavyAttackPerformed(InputAction.CallbackContext context){
+        OnAttackPerformed(AttackType.Heavy);
+    }
+    private void OnAttackPerformed(AttackType attackType){
         if (CurrentState == PlayerState.Hurt ||
             CurrentState == PlayerState.Death || 
-            CurrentState == PlayerState.Attacking ||
             CurrentState == PlayerState.PickingUp || 
             CurrentState == PlayerState.Throwing) 
             {
                 return; 
             }
-        if (itemInteractor.IsHoldingItem) 
+
+        if (itemInteractor.CanInteract(out bool isThrowing) || itemInteractor.IsHoldingItem)
         {
-            TransitionToState(PlayerState.Throwing);
+            if (isThrowing || itemInteractor.IsHoldingItem) 
+            {
+                TransitionToState(PlayerState.Throwing);
+            }
+            else 
+            {
+                TransitionToState(PlayerState.PickingUp);
+            }
             return;
         }
-        
-        if (itemInteractor.CanInteract(out bool isThrowing))
-        {
-            if (isThrowing) TransitionToState(PlayerState.Throwing);
-            else TransitionToState(PlayerState.PickingUp);
-        }
-        else if (combat.CanAttack()) {
-            TransitionToState(PlayerState.Attacking);
-        }
+
+        comboHandler.ProcessInput(attackType);
+        TransitionToState(PlayerState.Attacking);
+
     }
-    public void OnAttackAnimationHit()
-    {
-        combat.ExecuteAttack();
-        BackToIdle();
-    }
+
     public void TransitionToState(PlayerState newState)
     {
         if (CurrentState == newState) return;
@@ -102,7 +111,6 @@ public class PlayerBrain : MonoBehaviour
             GameManager.Instance.EndGame();
         }
     }
-    public void BackToIdle() => TransitionToState(PlayerState.Idle);
 
     private Vector2 GetMovementVectorNormalized()
     {

@@ -75,16 +75,18 @@ GameObject:
   - component: {fileID: 4099277123252769948}
   - component: {fileID: 2706017491398900655}
   - component: {fileID: 508843925584692635}
+  - component: {fileID: 6287272007268000972}
   - component: {fileID: 2666301747755566788}
   - component: {fileID: 7677030159078855063}
-  - component: {fileID: 443550702006684299}
   - component: {fileID: 2649843708750675078}
+  - component: {fileID: 443550702006684299}
   - component: {fileID: 709092580219906316}
   - component: {fileID: 3774973303277051873}
   - component: {fileID: 3983350325270054502}
   - component: {fileID: 2254364218210848556}
   - component: {fileID: 6626606650293267880}
   - component: {fileID: 4493785520455655143}
+  - component: {fileID: 7858328662774690908}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -178,6 +180,26 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c266e86e5ec11e344bf66dede26cbc46, type: 3}
   - {fileID: 8300000, guid: 90fb91c5d9f18df4183363d36d921429, type: 3}
   - {fileID: 8300000, guid: 26c2e3e2a2011b247b1b3d54f4158e79, type: 3}
+--- !u!114 &6287272007268000972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226252959947404251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee11b74759da3dd42a2afd7303a40c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboHandler
+  comboExpiryTime: 0.8
+  allAttacks:
+  - sequence: 00000000
+    data: {fileID: 11400000, guid: 043eee17acc7d6c418d3d2e3a774a1e1, type: 2}
+  - sequence: 01000000
+    data: {fileID: 11400000, guid: 311cdec5cf1d9484aaae4932a56d00e8, type: 2}
+  - sequence: 0000000000000000
+    data: {fileID: 11400000, guid: 2dada504eca8fce4bb22b28d16f56d9c, type: 2}
 --- !u!114 &2666301747755566788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,24 +227,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KnockbackReceiver
   knockUpHeight: 4
   knockBackDistance: 3
---- !u!114 &443550702006684299
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8226252959947404251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dcecc44cd3b12aa4583e908a1a5df0fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ItemInteractor
-  holdPoint: {fileID: 5596486960274358797}
-  detectionRadius: 3.2
-  itemLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  throwForce: 10
 --- !u!114 &2649843708750675078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +264,24 @@ MonoBehaviour:
   - {fileID: 8300000, guid: a37109c51cd477548ad1c882be3971d5, type: 3}
   - {fileID: 8300000, guid: 0e270ecb84908054a9d6f727dbea974e, type: 3}
   - {fileID: 8300000, guid: cd13436b01a4b5b4082c89e180d10dc3, type: 3}
+--- !u!114 &443550702006684299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226252959947404251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcecc44cd3b12aa4583e908a1a5df0fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemInteractor
+  holdPoint: {fileID: 5596486960274358797}
+  detectionRadius: 3.2
+  itemLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  throwForce: 10
 --- !u!212 &709092580219906316
 SpriteRenderer:
   serializedVersion: 2
@@ -309,7 +331,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 16e6c84f91b24504a8700623f387c741, type: 3}
+  m_Sprite: {fileID: -8957036830239677153, guid: 4c8b9f40d3dfce34084ee0b8d751499f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -470,3 +492,17 @@ Rigidbody2D:
   m_SleepingMode: 0
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &7858328662774690908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226252959947404251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee11b74759da3dd42a2afd7303a40c90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ComboHandler
+  comboExpiryTime: 0.8
+  allAttacks: []

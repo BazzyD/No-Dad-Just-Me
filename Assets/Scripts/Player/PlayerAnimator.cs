@@ -23,7 +23,6 @@ public class PlayerAnimator : MonoBehaviour
                 animatorTool.Play("Throwing", false);
                 break;
             case PlayerState.Attacking:
-                animatorTool.Play("Player_Punch_01");
                 break;
             case PlayerState.Hurt:
                 animatorTool.Play("Hurt", false);
@@ -32,5 +31,10 @@ public class PlayerAnimator : MonoBehaviour
                 animatorTool.Play("Death", false);
                 break;
         }
+    }
+    
+    public void PlayAttackAnimation(string animationName) 
+    {
+        animatorTool.Play(animationName,false);
     }
 }
