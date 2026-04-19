@@ -1,8 +1,6 @@
 using System;
 using Unity.Mathematics;
 using UnityEngine;
-
-[RequireComponent(typeof(SpriteRenderer))]
 public class CharacterMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
@@ -20,7 +18,7 @@ public class CharacterMovement : MonoBehaviour
     private bool isMoving;
     private void Awake()
     {
-        characterSprite = GetComponent<SpriteRenderer>();
+        characterSprite = GetComponentInChildren<SpriteRenderer>();
     }
     private void OnEnable()
     {

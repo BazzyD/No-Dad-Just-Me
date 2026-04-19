@@ -2,7 +2,6 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Health))]
-[RequireComponent(typeof(SpriteRenderer))]
 
 public class HitReactor : MonoBehaviour{
     
@@ -22,7 +21,7 @@ public class HitReactor : MonoBehaviour{
     private void Awake()
     {
         health = GetComponent<Health>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
     private void OnEnable()
     {

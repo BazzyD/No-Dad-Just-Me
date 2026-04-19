@@ -9,7 +9,6 @@ public class ComboEntry
     public AttackData data;           // The ScriptableObject file
 }
 
-[RequireComponent(typeof(PlayerAnimator))]
 public class ComboHandler : MonoBehaviour
 {
     [SerializeField] private float comboExpiryTime = 0.8f;
@@ -38,7 +37,7 @@ public class ComboHandler : MonoBehaviour
     {
         brain = GetComponent<PlayerBrain>();
         combat = GetComponent<CharacterCombat>();
-        playerAnimator = GetComponent<PlayerAnimator>();
+        playerAnimator = GetComponentInChildren<PlayerAnimator>();
         
         // Initialize your dictionary here (or via Inspector later)
         InitializeComboTree();
@@ -121,7 +120,7 @@ public class ComboHandler : MonoBehaviour
         else
         {
             isCurrentlyAttacking = false;
-            Debug.Log($"AnimationFinished back to idle");
+            //Debug.Log($"AnimationFinished back to idle");
             brain.TransitionToState(PlayerState.Idle);
         }
     }

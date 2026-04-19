@@ -2,7 +2,6 @@ using UnityEngine;
 
 [RequireComponent(typeof(CharacterMovement))]
 [RequireComponent(typeof(CharacterCombat))]
-[RequireComponent(typeof(PlayerAnimator))]
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(ItemInteractor))]
 [RequireComponent(typeof(ComboHandler))]
@@ -22,7 +21,7 @@ public class PlayerBrain : MonoBehaviour
     private void Awake(){
         inputHandler = GetComponent<InputHandler>();
         movement = GetComponent<CharacterMovement>();
-        playerAnim = GetComponent<PlayerAnimator>();
+        playerAnim = GetComponentInChildren<PlayerAnimator>();
         health = GetComponent<Health>();
         itemInteractor = GetComponent<ItemInteractor>();
         comboHandler = GetComponent<ComboHandler>();
@@ -85,7 +84,8 @@ public class PlayerBrain : MonoBehaviour
     private void HandleRunStarted(Vector2 direction)
     {
         // We only start a run if we are in a state that allows it (Idle/Walking)
-        if (CurrentState == PlayerState.Idle || CurrentState == PlayerState.Walking)
+        if (!itemInteractor.IsHoldingItem &&
+            (CurrentState == PlayerState.Idle || CurrentState == PlayerState.Walking))
         {
             isRunLatched = true;
             latchedRunDirection = direction;
@@ -103,7 +103,8 @@ public class PlayerBrain : MonoBehaviour
             }
         
         bool wasRunning = isRunLatched;
-        StopRunning();
+        if(wasRunning)
+            StopRunning();
 
         if (!wasRunning &&( itemInteractor.CanInteract(out bool isThrowing) || itemInteractor.IsHoldingItem)){
             if (isThrowing || itemInteractor.IsHoldingItem) {
@@ -121,6 +122,7 @@ public class PlayerBrain : MonoBehaviour
 
     public void TransitionToState(PlayerState newState){
         if (CurrentState == newState) return;
+        //Debug.Log($"Transitioning from {CurrentState} to {newState}");
 
         CurrentState = newState;
         bool isHoldingItem = itemInteractor.IsHoldingItem;

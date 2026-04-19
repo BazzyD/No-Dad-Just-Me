@@ -143,12 +143,12 @@ TextureImporter:
       name: knockup_0
       rect:
         serializedVersion: 2
-        x: 255
-        y: 34
-        width: 573
-        height: 726
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,12 +165,12 @@ TextureImporter:
       name: knockup_1
       rect:
         serializedVersion: 2
-        x: 852
-        y: 689
-        width: 9
-        height: 11
+        x: 1024
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -187,12 +187,12 @@ TextureImporter:
       name: knockup_2
       rect:
         serializedVersion: 2
-        x: 1279
-        y: 34
-        width: 706
-        height: 785
+        x: 2048
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -209,12 +209,12 @@ TextureImporter:
       name: knockup_3
       rect:
         serializedVersion: 2
-        x: 2303
-        y: 34
-        width: 495
-        height: 974
+        x: 3072
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -231,12 +231,12 @@ TextureImporter:
       name: knockup_4
       rect:
         serializedVersion: 2
-        x: 3327
-        y: 34
-        width: 529
-        height: 886
+        x: 4096
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -249,121 +249,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: knockup_5
-      rect:
-        serializedVersion: 2
-        x: 4351
-        y: 38
-        width: 522
-        height: 879
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 440b72962bf7f5470800000000000000
-      internalID: 8385561435432267844
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: knockup_6
-      rect:
-        serializedVersion: 2
-        x: 819
-        y: 615
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f576047abf42d21d0800000000000000
-      internalID: -3373999882569226401
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: knockup_7
-      rect:
-        serializedVersion: 2
-        x: 2967
-        y: 522
-        width: 23
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b7ec8319960035620800000000000000
-      internalID: 2761551449916231291
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: knockup_8
-      rect:
-        serializedVersion: 2
-        x: 4025
-        y: 522
-        width: 23
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 95e2d13be99d00ee0800000000000000
-      internalID: -1296797417049608615
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: knockup_9
-      rect:
-        serializedVersion: 2
-        x: 5084
-        y: 508
-        width: 24
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7fed065f90c661c60800000000000000
-      internalID: 7788531395611123447
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7d8cfd3bcca021c4e98d0d025cb96189
     internalID: 0
     vertices: []
     indices: 
@@ -371,18 +261,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1024.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       knockup_0: 3068026918624024457
       knockup_1: 6069343310101173494
       knockup_2: -8028949087585097841
       knockup_3: -8343744037095148926
       knockup_4: 1642841028608446313
-      knockup_5: 8385561435432267844
-      knockup_6: -3373999882569226401
-      knockup_7: 2761551449916231291
-      knockup_8: -1296797417049608615
-      knockup_9: 7788531395611123447
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
