@@ -5,11 +5,15 @@ public class AnimationEventProxy : MonoBehaviour
     private ItemInteractor itemInteractor;
     private ComboHandler comboHandler;
     private CharacterCombat characterCombat;
+    private VisualJumper visualJumper;
+    private Animator anim;
     private void Awake()
     {
         itemInteractor = GetComponentInParent<ItemInteractor>();
         comboHandler = GetComponentInParent<ComboHandler>();
         characterCombat = GetComponentInParent<CharacterCombat>();
+        visualJumper = GetComponentInParent<VisualJumper>();
+        anim = GetComponentInParent<Animator>();
     }
 
     public void ExecuteAttack()
@@ -40,5 +44,11 @@ public class AnimationEventProxy : MonoBehaviour
         {
             comboHandler.OnAnimationFinished(moveName);
         }
+    }
+    public void TriggerVisualJump(float height) 
+    {
+        // Find how long the CURRENT animation clip is
+        float duration = anim.GetCurrentAnimatorStateInfo(0).length;
+        visualJumper.ExecuteVisualJump(height, duration);
     }
 }

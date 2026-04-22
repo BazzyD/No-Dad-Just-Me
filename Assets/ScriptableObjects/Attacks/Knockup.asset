@@ -15,4 +15,4 @@ MonoBehaviour:
   animationName: Knockup
   lockoutTime: 0.2
   totalDuration: 0.6
-  damage: 15
+  damage: 50

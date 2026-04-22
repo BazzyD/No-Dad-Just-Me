@@ -9,6 +9,7 @@ using UnityEngine;
 public class PlayerBrain : MonoBehaviour
 {
     public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
+
     private InputHandler inputHandler;
     private PlayerAnimator playerAnim;
     private CharacterMovement movement;
@@ -18,6 +19,9 @@ public class PlayerBrain : MonoBehaviour
 
     private bool isRunLatched = false;
     private Vector2 latchedRunDirection;
+    [SerializeField] private float heavyLuncheForce = 18f;
+    [SerializeField] private float lightLuncheForce = 12f;
+
     private void Awake(){
         inputHandler = GetComponent<InputHandler>();
         movement = GetComponent<CharacterMovement>();
@@ -44,7 +48,7 @@ public class PlayerBrain : MonoBehaviour
         movement.SetMaxScreenX(5000f);
     }
     private void Update(){
-        if(Time.timeScale ==0f) return;
+        if(Time.timeScale ==0f || !movement.CanMove) return;
 
         if (CurrentState == PlayerState.Attacking ||
             CurrentState == PlayerState.Hurt || 
@@ -55,22 +59,18 @@ public class PlayerBrain : MonoBehaviour
         }
 
         Vector2 inputVector = inputHandler.GetMovementVectorNormalized();
-        if (isRunLatched)
-        {
+        if (isRunLatched){
             // Check if the player is trying to turn around or stop
             CheckRunInterrupts(inputVector);
         }
-            if (isRunLatched)
-        {
-            // STICKY LOGIC: Override the horizontal input with our latched direction,
-            // but allow the vertical input (Up/Down) to work normally.
+        if (isRunLatched){
+            // allow the vertical input (Up/Down) to work normally.
             inputVector.x = latchedRunDirection.x;
             
             movement.SetRunSpeed(true);
             TransitionToState(PlayerState.Running);
         }
-        else
-        {
+        else{
             movement.SetRunSpeed(false);
             if (inputVector.magnitude > 0)
                 TransitionToState(PlayerState.Walking);
@@ -81,9 +81,7 @@ public class PlayerBrain : MonoBehaviour
         movement.SetMovementDirection(inputVector);
     }
     
-    private void HandleRunStarted(Vector2 direction)
-    {
-        // We only start a run if we are in a state that allows it (Idle/Walking)
+    private void HandleRunStarted(Vector2 direction){
         if (!itemInteractor.IsHoldingItem &&
             (CurrentState == PlayerState.Idle || CurrentState == PlayerState.Walking))
         {
@@ -103,10 +101,10 @@ public class PlayerBrain : MonoBehaviour
             }
         
         bool wasRunning = isRunLatched;
-        if(wasRunning)
-            StopRunning();
+        Vector2 runDir = latchedRunDirection;
 
-        if (!wasRunning &&( itemInteractor.CanInteract(out bool isThrowing) || itemInteractor.IsHoldingItem)){
+        if (!wasRunning && CurrentState != PlayerState.Attacking &&
+        (itemInteractor.CanInteract(out bool isThrowing) || itemInteractor.IsHoldingItem)){
             if (isThrowing || itemInteractor.IsHoldingItem) {
                 TransitionToState(PlayerState.Throwing);
             }
@@ -114,6 +112,14 @@ public class PlayerBrain : MonoBehaviour
                 TransitionToState(PlayerState.PickingUp);
             }
             return;
+        }
+        if (wasRunning){
+            float slideForce = (attackType == AttackType.Heavy) ? heavyLuncheForce : lightLuncheForce;
+            movement.ApplySlide(runDir, slideForce);
+            StopRunning(); 
+        }
+        else{
+            movement.SetMovementDirection(Vector2.zero);
         }
 
         comboHandler.ProcessInput(attackType,wasRunning);
@@ -125,38 +131,31 @@ public class PlayerBrain : MonoBehaviour
         //Debug.Log($"Transitioning from {CurrentState} to {newState}");
 
         CurrentState = newState;
+
         bool isHoldingItem = itemInteractor.IsHoldingItem;
         playerAnim.SwitchAnimation(CurrentState, isHoldingItem);
+
         if(CurrentState == PlayerState.Death){
             GameManager.Instance.EndGame();
         }
     }
-    private void CheckRunInterrupts(Vector2 currentInput)
-    {
-        // 1. If the player pushes in the OPPOSITE direction, kill the run.
-        if (currentInput.x != 0 && Mathf.Sign(currentInput.x) != Mathf.Sign(latchedRunDirection.x))
-        {
+    private void CheckRunInterrupts(Vector2 currentInput){
+        // If the player pushes in the OPPOSITE direction, kill the run.
+        if (currentInput.x != 0 && 
+            (Mathf.Sign(currentInput.x) != Mathf.Sign(latchedRunDirection.x))
+        ){
             StopRunning();
         }
     }
-    private void StopRunning()
-    {
-        // 1. Unlatch the logic
+    private void StopRunning(){
         isRunLatched = false;
         latchedRunDirection = Vector2.zero;
-
-        // 2. Tell the movement component to slow down
-        // (Assuming your Movement script has a SetRunSpeed or similar)
         movement.SetRunSpeed(false); 
 
-        // 3. Update the state machine back to Idle or Walking
-        // We check the input to see if we should be walking or idling
-        if (inputHandler.GetMovementVectorNormalized() == Vector2.zero)
-        {
+        if (inputHandler.GetMovementVectorNormalized() == Vector2.zero){
             TransitionToState(PlayerState.Idle);
         }
-        else
-        {
+        else{
             TransitionToState(PlayerState.Walking);
         }
     }

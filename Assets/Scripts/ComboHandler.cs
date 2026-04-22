@@ -11,44 +11,41 @@ public class ComboEntry
 
 public class ComboHandler : MonoBehaviour
 {
+
+    private PlayerBrain brain; 
+    private PlayerAnimator playerAnimator;
+    private CharacterMovement movement;
+    private VisualJumper visualJumper;
+
+    [Header("Combo Settings")]   
     [SerializeField] private float comboExpiryTime = 0.8f;
-    [SerializeField] private List<ComboEntry> allAttacks; // Assign your 16 ScriptableObjects in the Inspector
+    [SerializeField] private List<ComboEntry> allAttacks;
+    [SerializeField] private AttackData heavyRunAttack;
+    [SerializeField] private AttackData lightRunAttack;
+
     
-    // This will hold your 16 ScriptableObjects
-    // Key: The sequence (e.g. "Light", "LightLight", "LightHeavy")
     private Dictionary<string, AttackData> comboTree = new();
-
-
     private List<AttackType> currentSequence = new();
     private AttackType? bufferedInput = null;
-    
     private bool isCurrentlyAttacking = false;
     public bool IsCurrentlyAttacking => isCurrentlyAttacking;
     private float lastInputTime;
     private float lastAttackStartTime;
     private AttackData currentMoveData;
-
-    // We'll need these to talk to the other components
-    private PlayerBrain brain; 
-    private CharacterCombat combat;
-    private PlayerAnimator playerAnimator;
-
     private void Awake()
     {
         brain = GetComponent<PlayerBrain>();
-        combat = GetComponent<CharacterCombat>();
         playerAnimator = GetComponentInChildren<PlayerAnimator>();
-        
-        // Initialize your dictionary here (or via Inspector later)
+        movement = GetComponent<CharacterMovement>();
+        visualJumper = GetComponentInChildren<VisualJumper>();
+
         InitializeComboTree();
     }
 
-    private void InitializeComboTree()
-    {
+    private void InitializeComboTree(){
         comboTree.Clear();
         foreach (var entry in allAttacks)
         {
-            // Convert the list of enums to a string key (e.g., "LightLightHeavy")
             string key = string.Join("", entry.sequence);
             
             if (!comboTree.ContainsKey(key))
@@ -64,6 +61,12 @@ public class ComboHandler : MonoBehaviour
 
     public void ProcessInput(AttackType type, bool wasRunning) 
     {
+        if (wasRunning)
+        {
+            ExecuteRunAttack(type);
+            return;
+        }
+
         lastInputTime = Time.time;
 
         if (!isCurrentlyAttacking) 
@@ -100,16 +103,30 @@ public class ComboHandler : MonoBehaviour
         bufferedInput = null; // Clear buffer when move starts
 
         playerAnimator.PlayAttackAnimation(data.animationName);
-        // Note: CharacterCombat.ExecuteAttack will still be called by the Animation Event
     }
 
-    // This is called by the Animation Event at the VERY END of the clip
-    public void OnAnimationFinished(string moveName)
+    private void ExecuteRunAttack(AttackType type)
     {
+        if (type == AttackType.Heavy)
+        {
+            currentMoveData = heavyRunAttack;
+        }
+        else if (type == AttackType.Light)
+        {
+            currentMoveData = lightRunAttack;
+        }
+        playerAnimator.PlayAttackAnimation(currentMoveData.animationName);
+    }
+
+    public void OnAnimationFinished(string moveName){
         // If the move that just finished isn't the one we are currently tracking, 
         // it's a "ghost" event from the previous move. IGNORE IT.
         if (!isCurrentlyAttacking || currentMoveData == null || string.IsNullOrEmpty(moveName) || moveName != currentMoveData.animationName) 
         {
+            if(moveName.Contains("Run")){
+                isCurrentlyAttacking = false;
+                brain.TransitionToState(PlayerState.Idle);
+            }
             return;
         }
         if (bufferedInput.HasValue)
@@ -120,7 +137,6 @@ public class ComboHandler : MonoBehaviour
         else
         {
             isCurrentlyAttacking = false;
-            //Debug.Log($"AnimationFinished back to idle");
             brain.TransitionToState(PlayerState.Idle);
         }
     }

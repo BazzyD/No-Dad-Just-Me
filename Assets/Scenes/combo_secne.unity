@@ -364,9 +364,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2706017491398900655, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
+      propertyPath: slideFriction
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 4139966089825101240, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.52933
+      value: -17.52933
       objectReference: {fileID: 0}
     - target: {fileID: 4139966089825101240, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -403,6 +407,14 @@ PrefabInstance:
     - target: {fileID: 4139966089825101240, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6406361441886097234, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
+      propertyPath: heavyLuncheForce
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 6406361441886097234, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
+      propertyPath: lightLuncheForce
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8226252959947404251, guid: 80bad66da2a0c84418dc62260fa977c3, type: 3}
       propertyPath: m_Name
