@@ -3,6 +3,7 @@ using UnityEngine;
 public class PlayerAnimator : MonoBehaviour
 {
     private CharacterAnimator animatorTool;
+    private bool juggleToggle = false;
     private void Awake(){
         animatorTool = GetComponent<CharacterAnimator>();
     }
@@ -38,6 +39,12 @@ public class PlayerAnimator : MonoBehaviour
     
     public void PlayAttackAnimation(string animationName) 
     {
-        animatorTool.Play(animationName,false);
+        string stateToPlay = animationName;
+        if (animationName == "Juggling") 
+    {
+        stateToPlay = juggleToggle ? "Juggling_A" : "Juggling_B";
+        juggleToggle = !juggleToggle; 
+    }
+        animatorTool.Play(stateToPlay,false);
     }
 }

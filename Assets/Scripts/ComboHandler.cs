@@ -22,6 +22,7 @@ public class ComboHandler : MonoBehaviour
     [SerializeField] private List<ComboEntry> allAttacks;
     [SerializeField] private AttackData heavyRunAttack;
     [SerializeField] private AttackData lightRunAttack;
+    [SerializeField] private AttackData juggle;
 
     
     private Dictionary<string, AttackData> comboTree = new();
@@ -40,6 +41,7 @@ public class ComboHandler : MonoBehaviour
         visualJumper = GetComponentInChildren<VisualJumper>();
 
         InitializeComboTree();
+        lastInputTime = 0;
     }
 
     private void InitializeComboTree(){
@@ -58,34 +60,34 @@ public class ComboHandler : MonoBehaviour
             }
         }
     }
-
     public void ProcessInput(AttackType type, bool wasRunning) 
     {
+        lastInputTime = Time.time;
+        // If we are ALREADY attacking (even if it was a run attack), 
+        // we should try to buffer regardless of the 'wasRunning' flag.
+        
+        if (isCurrentlyAttacking) 
+        {
+            float timeSinceStart = Time.time - lastAttackStartTime;
+            if (timeSinceStart >= currentMoveData.lockoutTime && timeSinceStart < currentMoveData.totalDuration && !bufferedInput.HasValue) 
+            {
+                bufferedInput = type;
+                Debug.Log($"Buffered {type}");
+            }
+            return; // Exit after buffering
+        }
+
+        // If we aren't attacking yet, then check if we should start a Run Attack or Normal
         if (wasRunning)
         {
             ExecuteRunAttack(type);
-            return;
         }
-
-        lastInputTime = Time.time;
-
-        if (!isCurrentlyAttacking) 
+        else
         {
             // START NEW COMBO
             currentSequence.Clear();
             currentSequence.Add(type);
             ExecuteMove(GetMoveFromSequence(currentSequence));
-        }
-        else 
-        {
-            // TRY TO BUFFER NEXT STEP
-            float timeSinceStart = Time.time - lastAttackStartTime;
-
-            if (timeSinceStart >= currentMoveData.lockoutTime && timeSinceStart < currentMoveData.totalDuration) 
-            {
-                bufferedInput = type;
-                Debug.Log($"Buffered {type} attack!");
-            }
         }
     }
 
@@ -96,7 +98,6 @@ public class ComboHandler : MonoBehaviour
             brain.TransitionToState(PlayerState.Idle);
             return;
         }
-
         currentMoveData = data;
         lastAttackStartTime = Time.time;
         isCurrentlyAttacking = true;
@@ -115,20 +116,34 @@ public class ComboHandler : MonoBehaviour
         {
             currentMoveData = lightRunAttack;
         }
+        else if(type == AttackType.Juggle)
+        {
+            currentMoveData = juggle;
+            Debug.Log("Executing juggling attack");
+        }
+        lastAttackStartTime = Time.time;
+        isCurrentlyAttacking = true;
+        bufferedInput = null;
+        Debug.Log($"Executing {currentMoveData.animationName}");
         playerAnimator.PlayAttackAnimation(currentMoveData.animationName);
     }
 
     public void OnAnimationFinished(string moveName){
         // If the move that just finished isn't the one we are currently tracking, 
         // it's a "ghost" event from the previous move. IGNORE IT.
+        Debug.Log($"{!isCurrentlyAttacking} {currentMoveData == null} {string.IsNullOrEmpty(moveName)} {moveName != currentMoveData.animationName}");
+        Debug.Log($"{isCurrentlyAttacking} {currentMoveData} {moveName} {currentMoveData.animationName}");
         if (!isCurrentlyAttacking || currentMoveData == null || string.IsNullOrEmpty(moveName) || moveName != currentMoveData.animationName) 
         {
-            if(moveName.Contains("Run")){
+            Debug.Log("got here");
+            if(moveName.Contains("Run") || moveName.Contains("Juggling")){
+                Debug.Log("dident get here");
                 isCurrentlyAttacking = false;
                 brain.TransitionToState(PlayerState.Idle);
+                return;
             }
-            return;
         }
+
         if (bufferedInput.HasValue)
         {
             currentSequence.Add(bufferedInput.Value);
@@ -163,5 +178,28 @@ public class ComboHandler : MonoBehaviour
         if (comboTree.TryGetValue(key, out AttackData data)) return data;
         
         return null; // Move not found
+    }
+    public bool ExecuteJuggling()
+    {
+        if (bufferedInput.HasValue && bufferedInput.Value == AttackType.Light)
+        {
+            isCurrentlyAttacking = true;
+            bufferedInput = null;
+            Debug.Log("true");
+            ExecuteRunAttack(AttackType.Juggle);
+            return true;
+        }
+        else {
+            Debug.Log("false");
+            isCurrentlyAttacking = false;
+            bufferedInput = null;
+            OnAnimationFinished("Juggling");
+            return false;
+        }
+    }
+    public bool IsInJuggableState()
+    {
+        // Only return true if we are currently mid-LightRun or already Juggling
+        return isCurrentlyAttacking && (currentMoveData == lightRunAttack || currentMoveData == juggle);
     }
 }

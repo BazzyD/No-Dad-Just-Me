@@ -48,11 +48,10 @@ public class PlayerBrain : MonoBehaviour
         movement.SetMaxScreenX(5000f);
     }
     private void Update(){
-        if(Time.timeScale ==0f || !movement.CanMove) return;
+        if(Time.timeScale ==0f || !movement.CanMove || comboHandler.IsCurrentlyAttacking) return;
 
         if (CurrentState == PlayerState.Attacking ||
-            CurrentState == PlayerState.Hurt || 
-            comboHandler.IsCurrentlyAttacking)
+            CurrentState == PlayerState.Hurt)
         {
             movement.SetMovementDirection(Vector2.zero);
             return; 
@@ -99,6 +98,15 @@ public class PlayerBrain : MonoBehaviour
             {
                 return; 
             }
+        if(CurrentState == PlayerState.InAir)
+        {
+            if(attackType == AttackType.Light && comboHandler.IsInJuggableState()){
+                movement.ApplySlide(latchedRunDirection, lightLuncheForce);
+                comboHandler.ProcessInput(attackType,false);
+            }
+            return;
+        }
+
         
         bool wasRunning = isRunLatched;
         Vector2 runDir = latchedRunDirection;
@@ -116,19 +124,21 @@ public class PlayerBrain : MonoBehaviour
         if (wasRunning){
             float slideForce = (attackType == AttackType.Heavy) ? heavyLuncheForce : lightLuncheForce;
             movement.ApplySlide(runDir, slideForce);
-            StopRunning(); 
+            StopRunning();
+            comboHandler.ProcessInput(attackType,wasRunning);
+            TransitionToState(PlayerState.InAir);
+            return; 
         }
         else{
             movement.SetMovementDirection(Vector2.zero);
         }
-
         comboHandler.ProcessInput(attackType,wasRunning);
         TransitionToState(PlayerState.Attacking);
     }
 
     public void TransitionToState(PlayerState newState){
         if (CurrentState == newState) return;
-        //Debug.Log($"Transitioning from {CurrentState} to {newState}");
+        Debug.Log($"Transitioning from {CurrentState} to {newState}");
 
         CurrentState = newState;
 
@@ -149,14 +159,33 @@ public class PlayerBrain : MonoBehaviour
     }
     private void StopRunning(){
         isRunLatched = false;
-        latchedRunDirection = Vector2.zero;
         movement.SetRunSpeed(false); 
-
+        if(CurrentState == PlayerState.Attacking ||
+            CurrentState == PlayerState.InAir) return;
         if (inputHandler.GetMovementVectorNormalized() == Vector2.zero){
             TransitionToState(PlayerState.Idle);
         }
         else{
             TransitionToState(PlayerState.Walking);
         }
+    }
+    public void OnGrounded()
+    {
+        // If we are still in the middle of a Juggle animation, 
+        // we DON'T want to clear the momentum yet.
+        if (comboHandler.IsCurrentlyAttacking) 
+        {
+            return; 
+        }
+        if (CurrentState == PlayerState.InAir)
+        {
+            ClearLatchedDirection();
+            movement.ApplySlide(Vector2.zero, 0f); // Hard stop the slide
+            TransitionToState(PlayerState.Idle);
+        }
+    }
+    public void ClearLatchedDirection()
+    {
+        latchedRunDirection = Vector2.zero;
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AnimationEventProxy : MonoBehaviour
@@ -39,16 +40,35 @@ public class AnimationEventProxy : MonoBehaviour
     }
     public void OnAnimationFinished(string moveName)
     {
-        //Debug.Log($"Animation Event: {moveName} finished");
         if (comboHandler != null)
         {
             comboHandler.OnAnimationFinished(moveName);
         }
     }
-    public void TriggerVisualJump(float height) 
+    public void TriggerVisualHeavyJump(float height) 
+    {
+        StartCoroutine(HeavyJumpRoutine(height));
+    }
+    private IEnumerator HeavyJumpRoutine(float height)
+    {
+        float duration = anim.GetCurrentAnimatorStateInfo(0).length;
+        visualJumper.ExecuteVisualJump(height, duration-0.2f);
+
+        yield return new WaitForSeconds(duration + 0.3f);
+
+        OnAnimationFinished("HeavyRunAttack");
+    }
+    public void TriggerVisualLightJump(float height) 
     {
         // Find how long the CURRENT animation clip is
+        
         float duration = anim.GetCurrentAnimatorStateInfo(0).length;
-        visualJumper.ExecuteVisualJump(height, duration);
+        visualJumper.ExecuteVisualJump(height, duration+0.4f);
+    }
+    public void TriggerJuggling(float height) 
+    {
+        float duration = anim.GetCurrentAnimatorStateInfo(0).length;
+        if(comboHandler.ExecuteJuggling())
+            visualJumper.ExecuteVisualJump(height, duration);
     }
 }

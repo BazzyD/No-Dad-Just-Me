@@ -6,6 +6,7 @@ public enum PlayerState
     PickingUp,
     Throwing,
     Attacking,
+    InAir,
     Hurt,
     Death
 }

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fb02075109c2ab24da58a70e61f12d51, type: 3}
-  m_Name: Knockup
+  m_Name: Punch_02_01_01
   m_EditorClassIdentifier: Assembly-CSharp::AttackData
   animationName: Knockup
   lockoutTime: 0.2

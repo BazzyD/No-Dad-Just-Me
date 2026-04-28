@@ -17,7 +17,8 @@ public class VisualJumper : MonoBehaviour
     {
         float elapsed = 0f;
         // Start from local (0,0,0) relative to the Root
-        Vector3 startPos = transform.localPosition; 
+        //Vector3 startPos = transform.localPosition;
+        Vector3 startPos = Vector3.zero;
 
         while (elapsed < duration)
         {
@@ -35,6 +36,8 @@ public class VisualJumper : MonoBehaviour
 
         // Snap back to ground level
         transform.localPosition = startPos;
+        GetComponentInParent<PlayerBrain>().OnGrounded();
+        
     }
 }
 

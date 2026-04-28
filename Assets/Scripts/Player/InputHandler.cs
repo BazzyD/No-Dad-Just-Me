@@ -32,20 +32,17 @@ public class InputHandler : MonoBehaviour
 
       playerInputActions.Player.Disable();
    }
-   private void Update()
-   {
+   private void Update(){
       // We poll the raw vector to check for state changes on specific axes
       Vector2 currentMove = playerInputActions.Player.Move.ReadValue<Vector2>();
       float currentX = currentMove.x;
 
       // 1. DETECT HORIZONTAL PRESS (Started)
-      if (currentX != 0 && lastHorizontalValue == 0)
-      {
+      if (currentX != 0 && lastHorizontalValue == 0){
          OnHorizontalPressStarted(currentX);
       }
       // 2. DETECT HORIZONTAL RELEASE (Canceled)
-      else if (currentX == 0 && lastHorizontalValue != 0)
-      {
+      else if (currentX == 0 && lastHorizontalValue != 0){
          OnHorizontalPressCanceled();
       }
 
